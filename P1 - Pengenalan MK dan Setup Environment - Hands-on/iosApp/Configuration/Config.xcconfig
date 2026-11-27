@@ -1,0 +1,7 @@
+TEAM_ID=
+
+PRODUCT_NAME=P1 - Pengenalan MK dan Setup Environment - Hands-on
+PRODUCT_BUNDLE_IDENTIFIER=org.handson.p1.P1-PengenalanMKdanSetupEnvironment-Hands-on$(TEAM_ID)
+
+CURRENT_PROJECT_VERSION=1
+MARKETING_VERSION=1.0
