@@ -1,35 +1,71 @@
-This is a Kotlin Multiplatform project targeting Android, iOS, Desktop (JVM).
+# Latihan Mandiri (HandsOn) - P1
+Berdasarkan modul pertemuan 1 terdapat beberapa latihan mandiri yang harus dikerjakan. Berikut untuk hasil latihan mandiri yang telah dikerjakan.
 
-* [/iosApp](./iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+## HandsOn 2: Tombol Tambah dan Kurang
+Kode logikan program di buat pada `shared\src\commonMain\kotlin\org\handson\p1\latihan\Handson2Counter.kt` dipanggil di dalam `shared\src\commonMain\kotlin\org\handson\p1\App.kt` dan di jalankan di masing-masing platform. Berikut potongan kode yang digunakan dan di tambahkan pada latihan mandiri ini.
+* Import Library
+  ``` python
+  import androidx.compose.runtime.mutableStateOf
+  import androidx.compose.runtime.remember
+  import androidx.compose.runtime.getValue
+  import androidx.compose.runtime.setValue
+  ```
+* Variabel Penampung Nilai (`count`)
+  ``` python
+  var count by remember { mutableStateOf(0) }
+  ```
+* Kode Logika Tombol Penambah & Pengurang
+  ``` python
+  Column(modifier = Modifier.padding(16.dp)) {
+        Text("Hands-on 2: Counter")
+        Text("Nilai: $count") // TODO 2: ganti "???" dengan nilai count
 
-* [/shared](./shared/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./shared/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./shared/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./shared/src/jvmMain/kotlin)
-    folder is the appropriate location.
+        Row {
+            Button(onClick = { /* TODO 3: tambah count */ count++ }) {
+                Text("+")
+            }
+            Button(onClick = { /* TODO 4: kurangi count */ count-- }) {
+                Text("-")
+            }
+        }
+    }
+  ```
 
-### Running the apps
+Tangkapan layar dari masing-masing platform:
+* Dekstop/JVM  
+  <img src="Screenshot 2026-11-28 000627.png" alt="Tampilan HandsOn 2" width="400" />
 
-Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
+* Android  
+  <img src="Screenshot_20261128_004539.png" alt="Tampilan HandsOn 2" width="200" />
 
-- Android app: `./gradlew :androidApp:assembleDebug`
-- Desktop app:
-  - Hot reload: `./gradlew :desktopApp:hotRun --auto`
-  - Standard run: `./gradlew :desktopApp:run`
-- iOS app: open the [/iosApp](./iosApp) directory in Xcode and run it from there.
+## HandsOn 1: Informasi Platform
+Kode logikan program di buat pada `shared\src\commonMain\kotlin\org\handson\p1\latihan\Handson1PlatformInfo.kt` dipanggil di dalam `shared\src\commonMain\kotlin\org\handson\p1\App.kt` dan di jalankan di masing-masing platform. Berikut potongan kode yang digunakan dan di tambahkan pada latihan mandiri ini.
+* Import Library
+  ``` python
+  import org.handson.p1.getPlatform
+  ```
+* Fungsi Mengambil Informasi PLatform dan Menampilkannya `getGreetingMessage()`
+  ``` python
+  fun getGreetingMessage(): String {
+    // Kode kamu di sini...
+    val platformName = getPlatform()
+    val greeting = "Halo Habbi Widagdo (NIM 123140204) dari $platformName"
+    return greeting
+  }
+  ```
+* Fungsi Membungkus `getGreetingMessage()` Menjadi `Handson1Screen()`
+  ``` python
+  @Composable
+  fun Handson1Screen() {
+    Column(modifier = Modifier.padding(16.dp)) {
+        Text("Hands-on 1: Expect/Actual")
+        Text(getGreetingMessage())
+    }
+  }
+  ```
+Tangkapan layar dari masing-masing platform:
+* Dekstop/JVM  
+  <img src="Screenshot 2026-11-28 104308.png" alt="Tampilan HandsOn 1" width="400" />
 
-### Running tests
-
-Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
-
-- Android tests: `./gradlew :shared:testAndroidHostTest`
-- Desktop tests: `./gradlew :shared:jvmTest`
-- iOS tests: `./gradlew :shared:iosSimulatorArm64Test`
-
----
-
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+* Android  
+  <img src="Screenshot_20261128_104602.png" alt="Tampilan HandsOn 1" width="200" />

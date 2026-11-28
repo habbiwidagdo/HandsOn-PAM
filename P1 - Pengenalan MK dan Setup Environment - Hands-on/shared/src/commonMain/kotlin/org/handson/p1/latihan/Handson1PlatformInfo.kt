@@ -19,7 +19,7 @@ import org.handson.p1.getPlatform
 fun getGreetingMessage(): String {
     // Kode kamu di sini...
     val platformName = getPlatform()
-    val greeting = "Halo dari $platformName"
+    val greeting = "Halo Habbi Widagdo (NIM 123140204) dari $platformName"
     return greeting
 }
 
